@@ -1,23 +1,21 @@
-```yaml
 services:
   - type: web
     name: pochi-backend
     env: python
     plan: free
-    buildCommand: pip install -r requirements.txt
-    startCommand: python bot.py
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: python backend/bot.py
     envVars:
       - key: TOKEN
         value: 7771736139:AAFhBdAAZF6-rV7YCX08hHK_FAYrHDe8sL0
       - key: MONGO_URI
         value: mongodb+srv://botuser:Xyz12345@tgbot.wh52pfi.mongodb.net/?retryWrites=true&w=majority&appName=tgbot
-      - key: AD_SERVER_URL
-        sync: false # Set after ad server deployment
-      - key: DASHBOARD_URL
-        sync: false # Set after frontend deployment
       - key: ADSTERRA_API_TOKEN
         value: 0bc23fcccc35acd927d3e508222416b9
-```
+      - key: AD_SERVER_URL
+        sync: false
+      - key: DASHBOARD_URL
+        sync: false
 
 #### 2. adserver/render.yaml
 Configures the Java ad server as a web service on Render.
